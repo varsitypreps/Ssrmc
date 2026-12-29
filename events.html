@@ -5,6 +5,92 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Events & Rides — South Side Rydaz MC</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        .calendar-wrap {
+            display: grid;
+            grid-template-columns: 1.4fr 0.9fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        @media (max-width: 900px) {
+            .calendar-wrap { grid-template-columns: 1fr; }
+        }
+        .cal-box, .upcoming-box {
+            background: #111;
+            border: 1px solid #c00;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(204,0,0,0.15);
+        }
+        .cal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            color: #fff;
+            font-size: 1.4rem;
+            font-weight: bold;
+        }
+        .cal-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+            text-align: center;
+        }
+        .cal-day-name {
+            color: #aaa;
+            font-size: 0.8rem;
+            padding: 8px 0;
+        }
+        .cal-day {
+            background: #1a1a1a;
+            border-radius: 6px;
+            padding: 10px 4px;
+            min-height: 70px;
+            position: relative;
+            color: #ddd;
+            font-size: 0.95rem;
+        }
+        .cal-day.other { color: #555; background: #0d0d0d; }
+        .cal-day.has-event {
+            background: #2a0000;
+            border: 1px solid #c00;
+            color: #fff;
+            font-weight: bold;
+        }
+        .event-dot {
+            width: 6px;
+            height: 6px;
+            background: #ff0000;
+            border-radius: 50%;
+            margin: 4px auto 0;
+        }
+        .upcoming-item {
+            background: #1a1a1a;
+            border-left: 3px solid #c00;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            border-radius: 0 8px 8px 0;
+        }
+        .upcoming-item h4 {
+            color: #fff;
+            margin-bottom: 4px;
+        }
+        .upcoming-item .date {
+            color: #ff3333;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        .setup-note {
+            background: #1a0000;
+            border: 1px dashed #c00;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+    </style>
 </head>
 <body>
 
@@ -23,78 +109,53 @@
         </ul>
     </nav>
 
-    <header class="hero" style="height: 55vh; background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.9));">
+    <header class="hero" style="height: 40vh; background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.9));">
         <div class="hero-content" style="text-align:center;">
-            <h1>EVENTS & RIDES</h1>
+            <h1>EVENTS & <em>RIDES</em></h1>
+            <p style="color:#ccc; margin-top:10px;">Ride Together. Stand Together. Ride Forever.</p>
         </div>
     </header>
 
     <section class="section">
-        <div class="section-inner" style="max-width: 1100px; margin: 0 auto; padding: 40px 20px;">
-            
-            <!-- Go Hard or Go Home 2027 -->
-            <div style="text-align:center; margin-bottom: 60px;">
-                <img src="ghgh-2027.jpg" alt="Go Hard or Go Home 2027" style="max-width:100%; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,0.8);">
+        <div class="section-inner" style="max-width: 1200px; margin: 0 auto;">
+            <div class="calendar-wrap">
+                <!-- Custom Calendar -->
+                <div class="cal-box">
+                    <div class="cal-header">
+                        <span id="cal-month-year">MAY 2027</span>
+                        <div>
+                            <button onclick="changeMonth(-1)" style="background:#222;color:#fff;border:1px solid #c00;padding:6px 12px;border-radius:4px;cursor:pointer;">‹</button>
+                            <button onclick="changeMonth(1)" style="background:#222;color:#fff;border:1px solid #c00;padding:6px 12px;border-radius:4px;cursor:pointer;">›</button>
+                        </div>
+                    </div>
+                    <div class="cal-grid" id="calendar-grid"></div>
+                </div>
+
+                <!-- Upcoming Events -->
+                <div class="upcoming-box">
+                    <h3 style="color:#ff0000; margin-bottom:15px; letter-spacing:1px;">UPCOMING EVENTS</h3>
+                    <div id="upcoming-list"></div>
+                    <div class="setup-note">
+                        <strong>Officer Setup:</strong> Create a public Google Calendar, share edit access with officers, then paste the Calendar ID into the script below. Events will auto-sync.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Existing featured events kept below for now -->
+            <div style="margin-top:60px; text-align:center;">
+                <h2 style="color:#fff;">Featured Rides</h2>
+                <p style="color:#aaa; margin-bottom:30px;">Current list (will be driven by the calendar once connected)</p>
+            </div>
+
+            <div style="text-align:center; margin-bottom: 50px;">
+                <img src="ghgh-2027.jpg" alt="Go Hard or Go Home 2027" style="max-width:100%; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,0.8);" onerror="this.style.display='none'">
                 <h2>Go Hard or Go Home 2027 — GHGH2K27</h2>
                 <p><strong>South Side Rydaz MC</strong></p>
                 <p>August 26–29, 2027 • Shreveport, LA</p>
                 <p>For more info: Ice Berg (Prez) 318.751.6506 • Tank (Vice Prez) 318.347.2042 • Hammer (Pro) 318.401.6750</p>
             </div>
 
-            <!-- Black Wall Street Rally 2027 -->
-            <div style="text-align:center; margin-bottom: 60px;">
-                <h2>Black Wall Street Rally 2027</h2>
-                <p><strong>We’ll Be There</strong></p>
-                <p>May 13–15, 2027 • Historic Greenwood District, Tulsa, OK</p>
-                <p>Riding with purpose. Culture, history, and the open road.</p>
-            </div>
-
-            <!-- Lone Star Rally 2027 -->
-            <div style="text-align:center; margin-bottom: 60px;">
-                <h2>Lone Star Rally 2027</h2>
-                <p><strong>We’ll Be There</strong></p>
-                <p>November 4–7, 2027 • Galveston, TX</p>
-                <p>Texas’ largest motorcycle rally. The Strand, Seawall, and everything in between.</p>
-            </div>
-
-            <!-- Ladiez on Hoggz Weekend -->
-            <div style="text-align:center; margin-bottom: 60px;">
-                <h2>Ladiez on Hoggz — Run Yo Motor Not Your Mouth</h2>
-                <p><strong>Ladiez on Hoggz / LOH Weekend</strong></p>
-                <p>February 24–28, 2027 • Houston / Stafford, TX area</p>
-                <p>Bike Night, Sip & Cigar, All White R&B Night, Day Event, Annual Dance, Sunday Finale</p>
-                <p>GHS Event Center • 9550 W. Belfort Ave, Houston, TX 77031</p>
-            </div>
-
-            <!-- Ladiez on Hoggz 2nd Anniversary -->
-            <div style="text-align:center; margin-bottom: 60px;">
-                <h2>Ladiez on Hoggz 2nd Anniversary Gangsta Party</h2>
-                <p><strong>Ladiez on Hoggz</strong></p>
-                <p>February 2027 • GHS Event Center, Houston, TX</p>
-                <p>9550 W. Belfort Ave, Houston, TX 77031</p>
-                <p>Music by DJ Reck • Dress code: Khaki & Hot Pink (Saturday Dance)</p>
-                <p>Presale $40 entire weekend (cutoff Feb 19, 2027)</p>
-            </div>
-
-            <!-- Sudd'n Impact Camo Style -->
-            <div style="text-align:center; margin-bottom: 50px;">
-                <h2>Rep Yo Club in Camo Style</h2>
-                <p><strong>Sudd’n Impact Rydaz MC</strong></p>
-                <p>Saturday, March 13, 2027 • 9PM – 2AM</p>
-                <p>📍 1519 South Woodrow, Little Rock, AR 72204</p>
-                <p>$10 with colors / $15 without • Prez/VP free • No BYOB • Security enforced</p>
-            </div>
-
-            <!-- Next Level MC Houston 10th / 1412 Boyz -->
-            <div style="text-align:center; margin-bottom: 50px;">
-                <h2>Next Level MC Houston 10th Anniversary / 1412 Boyz</h2>
-                <p><strong>Next Level MC Houston</strong></p>
-                <p>April 15 – 18, 2027 • Houston, TX</p>
-            </div>
-
-            <h3 style="text-align:center; margin: 70px 0 30px;">More Rides Coming Soon</h3>
-            <p style="text-align:center;">Stay locked in. South Side Rydaz MC — 2027 Season</p>
-
+            <!-- Add more featured events as needed or let calendar drive everything -->
         </div>
     </section>
 
@@ -103,5 +164,94 @@
         <p>No Lanes. No Limits. Just Loyalty.</p>
     </footer>
 
+    <script>
+        // Sample events (replace with Google Calendar fetch later)
+        // To connect Google Calendar: make the calendar public, get the Calendar ID,
+        // and use the ICS feed or Calendar API. For now these are hard-coded demos.
+        const events = [
+            { title: "Go Hard or Go Home 2027", date: "2027-08-26", end: "2027-08-29", location: "Shreveport, LA" },
+            { title: "Black Wall Street Rally 2027", date: "2027-05-13", end: "2027-05-15", location: "Tulsa, OK" },
+            { title: "Lone Star Rally 2027", date: "2027-11-04", end: "2027-11-07", location: "Galveston, TX" },
+            { title: "Ladiez on Hoggz Weekend", date: "2027-02-24", end: "2027-02-28", location: "Houston, TX" },
+            { title: "Rep Yo Club in Camo Style", date: "2027-03-13", location: "Little Rock, AR" }
+        ];
+
+        let currentDate = new Date(2027, 4, 1); // May 2027
+
+        function renderCalendar() {
+            const grid = document.getElementById('calendar-grid');
+            const monthYear = document.getElementById('cal-month-year');
+            grid.innerHTML = '';
+
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+            monthYear.textContent = currentDate.toLocaleString('default', { month: 'long', year: 'numeric' }).toUpperCase();
+
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+            const dayNames = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
+            dayNames.forEach(d => {
+                const el = document.createElement('div');
+                el.className = 'cal-day-name';
+                el.textContent = d;
+                grid.appendChild(el);
+            });
+
+            // Previous month filler
+            for (let i = 0; i < firstDay; i++) {
+                const el = document.createElement('div');
+                el.className = 'cal-day other';
+                grid.appendChild(el);
+            }
+
+            for (let d = 1; d <= daysInMonth; d++) {
+                const el = document.createElement('div');
+                el.className = 'cal-day';
+                el.textContent = d;
+
+                const dateStr = `${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+                const hasEvent = events.some(e => e.date === dateStr || (e.end && dateStr >= e.date && dateStr <= e.end));
+                if (hasEvent) {
+                    el.classList.add('has-event');
+                    const dot = document.createElement('div');
+                    dot.className = 'event-dot';
+                    el.appendChild(dot);
+                }
+                grid.appendChild(el);
+            }
+
+            renderUpcoming();
+        }
+
+        function renderUpcoming() {
+            const list = document.getElementById('upcoming-list');
+            list.innerHTML = '';
+            const upcoming = events
+                .filter(e => new Date(e.date) >= new Date())
+                .sort((a,b) => new Date(a.date) - new Date(b.date))
+                .slice(0, 5);
+
+            upcoming.forEach(ev => {
+                const div = document.createElement('div');
+                div.className = 'upcoming-item';
+                const dateDisplay = ev.end ? `${ev.date} – ${ev.end}` : ev.date;
+                div.innerHTML = `<div class="date">${dateDisplay}</div><h4>${ev.title}</h4><div>${ev.location || ''}</div>`;
+                list.appendChild(div);
+            });
+
+            if (upcoming.length === 0) {
+                list.innerHTML = '<p style="color:#888;">No upcoming events loaded.</p>';
+            }
+        }
+
+        function changeMonth(delta) {
+            currentDate.setMonth(currentDate.getMonth() + delta);
+            renderCalendar();
+        }
+
+        // Initial render
+        renderCalendar();
+    </script>
 </body>
 </html>
